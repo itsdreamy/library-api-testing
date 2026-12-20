@@ -6,9 +6,9 @@ let token;
 let bookId;
 
 const testUser = {
-  name: 'Alice Reader',
-  email: 'alice@example.com',
-  password: 'password123',
+  name: 'Syifa',
+  email: 'syifa@example.com',
+  password: 'Password123',
 };
 
 beforeAll(async () => {
@@ -33,7 +33,11 @@ describe('Authentication System', () => {
   });
 
   test('TC-AUTH-02: Register with duplicate email -> 409', async () => {
-    const res = await request(app).post('/api/auth/register').send(testUser);
+    const res = await request(app).post('/api/auth/register').send({
+      name: 'Syifa2',
+      email: 'syifa@example.com',
+      password: 'Password123',
+    });
 
     expect(res.statusCode).toBe(409);
   });
@@ -50,8 +54,8 @@ describe('Authentication System', () => {
 
   test('TC-AUTH-04: Register with too-short password -> 400', async () => {
     const res = await request(app).post('/api/auth/register').send({
-      name: 'Bob',
-      email: 'bob@example.com',
+      name: 'Test',
+      email: 'test@example.com',
       password: '123',
     });
 
@@ -79,7 +83,7 @@ describe('Authentication System', () => {
   test('TC-AUTH-06: Login with wrong password -> 401', async () => {
     const res = await request(app).post('/api/auth/login').send({
       email: testUser.email,
-      password: 'wrongpassword',
+      password: 'WrongPassword',
     });
 
     expect(res.statusCode).toBe(401);
@@ -87,8 +91,8 @@ describe('Authentication System', () => {
 
   test('TC-AUTH-07: Login with unregistered email -> 401', async () => {
     const res = await request(app).post('/api/auth/login').send({
-      email: 'unknown@example.com',
-      password: 'password123',
+      email: 'none@example.com',
+      password: 'Password123',
     });
 
     expect(res.statusCode).toBe(401);
